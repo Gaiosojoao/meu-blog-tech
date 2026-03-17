@@ -1,0 +1,9 @@
+[
+  {
+    "id": "1",
+    "title": "Bem-vindo ao TechBlog!",
+    "tags": ["Blog", "Apresentação"],
+    "content": "# Bem-vindo ao TechBlog!\n\nEste é meu espaço para compartilhar conhecimento técnico sobre desenvolvimento, cloud e tecnologia.\n\n## O que você vai encontrar aqui\n\n- Artigos sobre **AWS** e cloud computing\n- Dicas de **JavaScript** e desenvolvimento web\n- Arquitetura de software\n- Experiências e aprendizados do dia a dia\n\n## Como os posts são publicados\n\nEscrevo os posts localmente usando o editor integrado, exporto para `posts.json` e faço o deploy no GitHub Pages.\n\n> Conhecimento compartilhado é conhecimento multiplicado.\n\nFique à vontade para explorar os artigos!",
+    "date": "2024-01-15T10:00:00.000Z"
+  }
+]

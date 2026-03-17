@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor - Blog Técnico</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">TechBlog</h1>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <button class="btn-secondary" onclick="exportPosts()">⬇ Exportar JSON</button>
+                <label class="btn-secondary" style="cursor:pointer">
+                    ⬆ Importar JSON
+                    <input type="file" accept=".json" onchange="importPosts(event)" style="display:none">
+                </label>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="editor-container">
+            <h2 id="editorTitle">Criar Novo Post</h2>
+            
+            <form id="postForm" class="post-form">
+                <div class="form-group">
+                    <label for="title">Título</label>
+                    <input type="text" id="title" required placeholder="Digite o título do post">
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">Tags (separadas por vírgula)</label>
+                    <input type="text" id="tags" placeholder="AWS, JavaScript, DevOps">
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Conteúdo (Markdown)</label>
+                    <div class="editor-layout">
+                        <textarea id="content" required placeholder="# Título
+
+Escreva seu conteúdo em Markdown...
+
+## Subtítulo
+
+- Item 1
+- Item 2
+
+```javascript
+const exemplo = 'código';
+```"></textarea>
+                        <div class="preview" id="preview">
+                            <p class="preview-placeholder">Preview aparecerá aqui...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Publicar Post</button>
+                    <a href="index.html" class="btn-secondary">Cancelar</a>
+                    <button type="button" id="deleteBtn" class="btn-danger" style="display:none;">Excluir Post</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/markdown.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        function exportPosts() {
+            const posts = JSON.parse(localStorage.getItem('blogPosts') || '[]');
+            const blob = new Blob([JSON.stringify(posts, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'posts.json';
+            a.click();
+        }
+
+        function importPosts(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const posts = JSON.parse(ev.target.result);
+                    localStorage.setItem('blogPosts', JSON.stringify(posts));
+                    alert(`${posts.length} post(s) importado(s) com sucesso!`);
+                    window.location.href = 'index.html';
+                } catch { alert('Arquivo JSON inválido.'); }
+            };
+            reader.readAsText(file);
+        }
+    </script>
+</body>
+</html>
